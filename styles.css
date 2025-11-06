@@ -1,0 +1,258 @@
+:root{
+  --bg:#ffffff;
+  --dot:#111;
+  --font:"Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  --muted:#333;
+  --accent:#111;
+  --btn-bg:#111;
+  --btn-color:#fff;
+  --powder:#dff6ff; /* light powder blue */
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  font-family:var(--font);
+  color:#111;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* screens */
+.screen{
+  width:100%;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--bg);
+  position:relative;
+}
+
+/* Splash spinner */
+.spinner{ width:160px; height:160px; display:flex; align-items:center; justify-content:center; }
+.orbit{ position:relative; width:160px; height:160px; transform-origin:center; }
+
+/* letters arranged in circle (replaces dots) */
+.dot{
+  --r:60px;
+  /* make letters centered and readable */
+  width:28px;height:28px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:6px;
+  color:var(--dot);
+  font-weight:700;
+  font-size:13px;
+  position:absolute;
+  left:50%; top:50%;
+  transform-origin:center;
+  transform:translate(-50%,-50%);
+  background:transparent;
+  opacity:0.98;
+  user-select:none;
+}
+
+/* keep same circular placement transforms */
+.d1{ transform: translate(-50%,-50%) rotate(0deg)   translateY(calc(var(--r) * -1)); }
+.d2{ transform: translate(-50%,-50%) rotate(40deg)  translateY(calc(var(--r) * -1)); }
+.d3{ transform: translate(-50%,-50%) rotate(80deg)  translateY(calc(var(--r) * -1)); }
+.d4{ transform: translate(-50%,-50%) rotate(120deg) translateY(calc(var(--r) * -1)); }
+.d5{ transform: translate(-50%,-50%) rotate(160deg) translateY(calc(var(--r) * -1)); }
+.d6{ transform: translate(-50%,-50%) rotate(200deg) translateY(calc(var(--r) * -1)); }
+.d7{ transform: translate(-50%,-50%) rotate(240deg) translateY(calc(var(--r) * -1)); }
+.d8{ transform: translate(-50%,-50%) rotate(280deg) translateY(calc(var(--r) * -1)); }
+.d9{ transform: translate(-50%,-50%) rotate(320deg) translateY(calc(var(--r) * -1)); }
+
+/* gentle orbit rotation animation */
+.orbit {
+  animation:spin 1.6s linear infinite;
+}
+@keyframes spin {
+  from{ transform:rotate(0deg) }
+  to{ transform:rotate(360deg) }
+}
+
+/* main content */
+.hidden{ display:none; }
+.top-left{
+  width:100%;
+  padding:28px 20px;
+  align-self:flex-start;
+}
+.top-left h1{
+  margin:0;
+  font-size:18px;
+  font-weight:700;
+  letter-spacing:0.6px;
+}
+
+/* new paragraph and CTA styles */
+.lead{
+  margin-top:12px;
+  max-width:880px;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.45;
+  margin-bottom:18px;
+  text-align:left;
+  padding-right:20px;
+}
+
+/* CTA container aligns left under the paragraph */
+.cta-container{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  padding-top:4px;
+}
+
+/* 8:1 rectangular button */
+.btn-get-started{
+  appearance:none;
+  border:0;
+  cursor:pointer;
+  background:var(--btn-bg);
+  color:var(--btn-color);
+  font-weight:700;
+  padding:0 18px;
+  height:44px;
+  min-width:176px; /* fallback for aspect */
+  aspect-ratio:8 / 1;
+  border-radius:6px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 1px 0 rgba(0,0,0,0.06);
+  transition:transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+  font-size:14px;
+}
+
+/* subtle press effect */
+.btn-get-started:active{ transform:translateY(1px); }
+
+/* focus visible for accessibility */
+.btn-get-started:focus{ outline:3px solid rgba(0,0,0,0.08); outline-offset:3px; }
+
+/* Responsive adjustments */
+@media (max-width:720px){
+  .lead{ font-size:13px; max-width:640px; }
+  .btn-get-started{ height:40px; min-width:160px; font-size:13px; }
+}
+@media (max-width:480px){
+  .spinner{ width:120px;height:120px }
+  .orbit{ width:120px;height:120px }
+  .dot{ width:22px;height:22px; font-size:12px }
+  .top-left h1{ font-size:16px; padding-left:14px }
+  .lead{ font-size:13px; padding-left:14px; padding-right:14px; }
+  .cta-container{ padding-left:14px; }
+  .btn-get-started{ min-width:140px; height:36px; font-size:13px }
+}
+
+/* Preferences screen */
+.prefs-screen{
+  align-items:flex-start;
+  justify-content:flex-start;
+  padding-top:32px;
+}
+.prefs-inner{
+  width:100%;
+  max-width:980px;
+  margin:0 auto;
+  padding:0 20px;
+}
+.prefs-title{
+  margin:0;
+  text-align:center;
+  font-size:18px;
+  font-weight:700;
+  color:var(--accent);
+  padding-bottom:18px;
+}
+
+/* Grid: 2 columns x 2 rows with space around */
+.pref-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+  justify-items:stretch;
+  width:100%;
+}
+
+/* Cards: 4:2 aspect ratio (equivalent to 2:1), powder blue */
+.pref-card{
+  background:var(--powder);
+  border-radius:8px;
+  padding:16px;
+  box-shadow:0 1px 0 rgba(0,0,0,0.04);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--accent);
+  font-weight:700;
+  aspect-ratio:4 / 2; /* 4:2 */
+  min-height:72px;
+  transition:transform .12s ease, box-shadow .12s ease;
+  cursor:pointer;
+}
+.pref-card:focus,
+.pref-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 6px 18px rgba(16,24,40,0.06);
+  outline:none;
+}
+
+/* Responsive adjustments for small screens: stack two per row becomes single column */
+@media (max-width:640px){
+  .pref-grid{ grid-template-columns:1fr; gap:12px; }
+  .prefs-inner{ padding:0 14px; }
+}
+
+/* Bottom 8:4 rectangular box beneath the preferences grid */
+.bottom-box{
+  width:100%;
+  border-radius:10px;
+  margin:18px auto 36px;
+  background:linear-gradient(#ffffff,#fafafa); /* subtle white variation */
+  box-shadow:0 1px 0 rgba(0,0,0,0.04);
+  border:1px solid rgba(16,24,40,0.04);
+  aspect-ratio:8 / 4; /* 8:4 rectangle */
+  max-width:980px;
+}
+
+/* Ensure spacing on small screens */
+@media (max-width:640px){
+  .bottom-box{ margin-top:12px; margin-bottom:20px; }
+}
+
+/* simple line-input style for option4 form */
+.line-input{
+  display:block;
+  width:100%;
+  border-bottom:1px solid rgba(16,24,40,0.12);
+  padding:6px 0;
+}
+.line-input input{
+  width:100%;
+  border:0;
+  outline:0;
+  padding:10px 6px 8px 0;
+  font-size:15px;
+  font-family:var(--font);
+}
+#lineSubmitBtn{
+  background:var(--btn-bg);
+  color:var(--btn-color);
+  border-radius:8px;
+  height:40px;
+  min-width:200px;
+  border:0;
+  cursor:pointer;
+  font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
